@@ -41,20 +41,37 @@ class HashTable:
         
 
     def delete(self, key):
-        dummy = 2*2
-        total = 10* dummy
-        print(dummy)
-        #sdjfasfdjl;
+        key_bucket = self._hash(key) #get the hash location of the key bucket
+        found = False
+        for pair in self.buckets[key_bucket]:
+            if key == pair[0]:
+                self.buckets[key_bucket].remove(pair)
+                found = True
+                break
+            
+            
+        if found is False:        
+            raise KeyError(key)
+
         # hash the key to find the bucket
         # find and remove the matching [key, value] pair
         # raise an error if key not found
-        pass
+        
 
     def __len__(self):
         return self.length
-
+    
     def __repr__(self):
-        pass
+        items = []
+
+        for buckets in self.buckets:
+            for pairs in buckets:
+                items.append(f"'{pairs[0]}': {pairs[1]}")
+
+        return "HashTable({" + ", ".join(items) + "})"
+       # print("Hastable Keys: " + str(itemKeys))
+        #print("Hastable Vals: " + str(itemVals))
+                
 
 
 if __name__ == "__main__":
